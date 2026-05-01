@@ -1,0 +1,119 @@
+:root {
+  --bg-light: linear-gradient(135deg, #c3ecf7, #ffe5ec);
+  --bg-dark: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  --glass-bg: rgba(255, 255, 255, 0.3);
+  --text-dark: #222;
+  --text-light: #f5f5f5;
+  --border: rgba(255, 255, 255, 0.2);
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--bg-light);
+  color: var(--text-dark);
+  transition: all 0.4s ease;
+}
+
+.dark-mode {
+  background: var(--bg-dark);
+  color: var(--text-light);
+}
+
+.todo-container {
+  max-width: 450px;
+  margin: 80px auto;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: all 0.4s ease;
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--border);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input, select, button {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  font-size: 15px;
+}
+
+input {
+  flex: 1;
+  border: 1px solid #ccc;
+}
+
+select {
+  background: #fff6f6;
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  background: #6a4c93;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button[type="submit"]:hover {
+  background: #502c7b;
+}
+
+#todo-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.todo-item {
+  background: #ffffffbb;
+  margin-bottom: 10px;
+  padding: 12px;
+  border-left: 8px solid #ccc;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.todo-text.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.priority-low { border-color: #00c853; }
+.priority-medium { border-color: #ffab00; }
+.priority-high { border-color: #d50000; }
+
+.actions button {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+#clear-btn {
+  margin-top: 20px;
+  wi
